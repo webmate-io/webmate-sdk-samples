@@ -2,11 +2,22 @@
 
 This repository contains examples of how to use the [webmate Java SDK](https://github.com/webmate-io/webmate-sdk-java).
 
-## Usage 
+## Usage
 
-To run the examples, add your webmate credentials in `MyCredentials.java` and follow the instructions there. 
+Use a webmate API key and a project UUID. Pass them as JVM system properties
+in your IDE's test run configuration, or pass them to Maven when running an
+individual sample.
 
-**Note:** It is recommended to start the tests individually via an IDE of your choice.
+```bash
+mvn -q -Dtest=QueryDeployablesTest \
+  -Dwm_sdk_sample_apikey="$WEBMATE_API_TOKEN" \
+  -Dwm_sdk_sample_projectId="$WEBMATE_PROJECT_ID" test
+```
+
+Set `WEBMATE_API_TOKEN` and `WEBMATE_PROJECT_ID` in your shell before running
+the command. For an on-premises installation, set the JVM properties
+`wm_sdk_sample_api` and `wm_sdk_sample_selenium` to your API and Selenium
+endpoints. The SaaS defaults are in [MyCredentials.java](src/test/java/examples/MyCredentials.java).
 
 ## Samples
 
@@ -47,7 +58,7 @@ To run the examples, add your webmate credentials in `MyCredentials.java` and fo
     </tr>
     <tr>
         <td>
-            <a href="./src/test/java/examples/QueryDeployablesTest.java.java">QueryDeployablesTest</a>
+            <a href="./src/test/java/examples/QueryDeployablesTest.java">QueryDeployablesTest</a>
         </td>
         <td>Selenium, JUnit</td>
     </tr>
@@ -92,4 +103,4 @@ To run the examples, add your webmate credentials in `MyCredentials.java` and fo
 ## webmate API
 
 Although, the SDK provides a number of features and convenience wrappers it doesn't exhaust the full potential of the webmate API.
-See the REST API [Swagger documentation](https://app.webmate.io/api/swagger) for a comprehensive summary of the webmate functionalities.
+See the REST API [Swagger documentation](https://app.webmate.io/swagger) for a comprehensive summary of the webmate functionalities.
